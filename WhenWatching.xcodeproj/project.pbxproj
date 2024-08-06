@@ -8,18 +8,56 @@
 
 /* Begin PBXBuildFile section */
 		244830CC2C3AFE1F0033C441 /* WhenWatchingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830CB2C3AFE1F0033C441 /* WhenWatchingApp.swift */; };
-		244830CE2C3AFE1F0033C441 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830CD2C3AFE1F0033C441 /* ContentView.swift */; };
 		244830D02C3AFE200033C441 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 244830CF2C3AFE200033C441 /* Assets.xcassets */; };
 		244830D42C3AFE200033C441 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 244830D32C3AFE200033C441 /* Preview Assets.xcassets */; };
+		244830DF2C3B07270033C441 /* WhenWatchingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830DE2C3B07270033C441 /* WhenWatchingModel.swift */; };
+		244830E32C3B2EFB0033C441 /* PlayersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830E22C3B2EFB0033C441 /* PlayersView.swift */; };
+		244830E52C3B327D0033C441 /* PlayerDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830E42C3B327D0033C441 /* PlayerDetailView.swift */; };
+		244830E72C3DD6540033C441 /* ScorekeeperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830E62C3DD6540033C441 /* ScorekeeperView.swift */; };
+		244830EB2C3F25AE0033C441 /* OutsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830EA2C3F25AE0033C441 /* OutsView.swift */; };
+		244830ED2C3F30270033C441 /* UsefulThings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830EC2C3F30270033C441 /* UsefulThings.swift */; };
+		244830EF2C3F35C60033C441 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830EE2C3F35C60033C441 /* HomeView.swift */; };
+		244830F12C4211CE0033C441 /* ResultInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830F02C4211CE0033C441 /* ResultInputView.swift */; };
+		244830F32C4212910033C441 /* ScorekeepingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 244830F22C4212910033C441 /* ScorekeepingViewModel.swift */; };
+		24579EEF2C446D880012EE54 /* MLBConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24579EEE2C446D880012EE54 /* MLBConstants.swift */; };
+		24FA6F4F2C4F2A6900C5B54E /* PlayersListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F4E2C4F2A6900C5B54E /* PlayersListView.swift */; };
+		24FA6F512C556F2200C5B54E /* PitcherInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F502C556F2200C5B54E /* PitcherInputView.swift */; };
+		24FA6F532C57FD0200C5B54E /* LineupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F522C57FD0200C5B54E /* LineupView.swift */; };
+		24FA6F582C5A9F9900C5B54E /* GamesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F572C5A9F9900C5B54E /* GamesView.swift */; };
+		24FA6F5A2C5AB65200C5B54E /* GameCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F592C5AB65200C5B54E /* GameCardView.swift */; };
+		24FA6F5C2C5AB65E00C5B54E /* GamesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F5B2C5AB65E00C5B54E /* GamesListView.swift */; };
+		24FA6F5E2C5AB7D600C5B54E /* GameDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F5D2C5AB7D600C5B54E /* GameDetailView.swift */; };
+		24FA6F602C5AB7E600C5B54E /* PlayerCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F5F2C5AB7E600C5B54E /* PlayerCardView.swift */; };
+		24FA6F622C615FF400C5B54E /* ScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FA6F612C615FF400C5B54E /* ScoreboardView.swift */; };
+		24FABD372C44343C003B529D /* GameFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24FABD362C44343C003B529D /* GameFormView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		244830C82C3AFE1F0033C441 /* WhenWatching.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WhenWatching.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		244830CB2C3AFE1F0033C441 /* WhenWatchingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhenWatchingApp.swift; sourceTree = "<group>"; };
-		244830CD2C3AFE1F0033C441 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		244830CF2C3AFE200033C441 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		244830D12C3AFE200033C441 /* WhenWatching.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WhenWatching.entitlements; sourceTree = "<group>"; };
 		244830D32C3AFE200033C441 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		244830DE2C3B07270033C441 /* WhenWatchingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhenWatchingModel.swift; sourceTree = "<group>"; };
+		244830E22C3B2EFB0033C441 /* PlayersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayersView.swift; sourceTree = "<group>"; };
+		244830E42C3B327D0033C441 /* PlayerDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerDetailView.swift; sourceTree = "<group>"; };
+		244830E62C3DD6540033C441 /* ScorekeeperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScorekeeperView.swift; sourceTree = "<group>"; };
+		244830EA2C3F25AE0033C441 /* OutsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutsView.swift; sourceTree = "<group>"; };
+		244830EC2C3F30270033C441 /* UsefulThings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsefulThings.swift; sourceTree = "<group>"; };
+		244830EE2C3F35C60033C441 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		244830F02C4211CE0033C441 /* ResultInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultInputView.swift; sourceTree = "<group>"; };
+		244830F22C4212910033C441 /* ScorekeepingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScorekeepingViewModel.swift; sourceTree = "<group>"; };
+		24579EEE2C446D880012EE54 /* MLBConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLBConstants.swift; sourceTree = "<group>"; };
+		24FA6F4E2C4F2A6900C5B54E /* PlayersListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayersListView.swift; sourceTree = "<group>"; };
+		24FA6F502C556F2200C5B54E /* PitcherInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitcherInputView.swift; sourceTree = "<group>"; };
+		24FA6F522C57FD0200C5B54E /* LineupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineupView.swift; sourceTree = "<group>"; };
+		24FA6F572C5A9F9900C5B54E /* GamesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesView.swift; sourceTree = "<group>"; };
+		24FA6F592C5AB65200C5B54E /* GameCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCardView.swift; sourceTree = "<group>"; };
+		24FA6F5B2C5AB65E00C5B54E /* GamesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesListView.swift; sourceTree = "<group>"; };
+		24FA6F5D2C5AB7D600C5B54E /* GameDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDetailView.swift; sourceTree = "<group>"; };
+		24FA6F5F2C5AB7E600C5B54E /* PlayerCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerCardView.swift; sourceTree = "<group>"; };
+		24FA6F612C615FF400C5B54E /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
+		24FABD362C44343C003B529D /* GameFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFormView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,8 +90,12 @@
 		244830CA2C3AFE1F0033C441 /* WhenWatching */ = {
 			isa = PBXGroup;
 			children = (
-				244830CB2C3AFE1F0033C441 /* WhenWatchingApp.swift */,
-				244830CD2C3AFE1F0033C441 /* ContentView.swift */,
+				24FA6F492C4F251800C5B54E /* Top Level */,
+				244830EE2C3F35C60033C441 /* HomeView.swift */,
+				24FA6F562C5A9F5D00C5B54E /* Games */,
+				24FABD382C443451003B529D /* Scorekeeping */,
+				24FA6F4A2C4F253400C5B54E /* Players */,
+				24FA6F4B2C4F255500C5B54E /* Extras */,
 				244830CF2C3AFE200033C441 /* Assets.xcassets */,
 				244830D12C3AFE200033C441 /* WhenWatching.entitlements */,
 				244830D22C3AFE200033C441 /* Preview Content */,
@@ -67,6 +109,69 @@
 				244830D32C3AFE200033C441 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		24FA6F492C4F251800C5B54E /* Top Level */ = {
+			isa = PBXGroup;
+			children = (
+				244830CB2C3AFE1F0033C441 /* WhenWatchingApp.swift */,
+				244830DE2C3B07270033C441 /* WhenWatchingModel.swift */,
+			);
+			path = "Top Level";
+			sourceTree = "<group>";
+		};
+		24FA6F4A2C4F253400C5B54E /* Players */ = {
+			isa = PBXGroup;
+			children = (
+				244830E22C3B2EFB0033C441 /* PlayersView.swift */,
+				24FA6F4E2C4F2A6900C5B54E /* PlayersListView.swift */,
+				24FA6F5F2C5AB7E600C5B54E /* PlayerCardView.swift */,
+				244830E42C3B327D0033C441 /* PlayerDetailView.swift */,
+			);
+			path = Players;
+			sourceTree = "<group>";
+		};
+		24FA6F4B2C4F255500C5B54E /* Extras */ = {
+			isa = PBXGroup;
+			children = (
+				244830EC2C3F30270033C441 /* UsefulThings.swift */,
+				24579EEE2C446D880012EE54 /* MLBConstants.swift */,
+			);
+			path = Extras;
+			sourceTree = "<group>";
+		};
+		24FA6F4C2C4F259D00C5B54E /* Refactored Views */ = {
+			isa = PBXGroup;
+			children = (
+				244830EA2C3F25AE0033C441 /* OutsView.swift */,
+				24FA6F612C615FF400C5B54E /* ScoreboardView.swift */,
+			);
+			path = "Refactored Views";
+			sourceTree = "<group>";
+		};
+		24FA6F562C5A9F5D00C5B54E /* Games */ = {
+			isa = PBXGroup;
+			children = (
+				24FA6F572C5A9F9900C5B54E /* GamesView.swift */,
+				24FA6F5B2C5AB65E00C5B54E /* GamesListView.swift */,
+				24FA6F592C5AB65200C5B54E /* GameCardView.swift */,
+				24FA6F5D2C5AB7D600C5B54E /* GameDetailView.swift */,
+			);
+			path = Games;
+			sourceTree = "<group>";
+		};
+		24FABD382C443451003B529D /* Scorekeeping */ = {
+			isa = PBXGroup;
+			children = (
+				24FABD362C44343C003B529D /* GameFormView.swift */,
+				244830E62C3DD6540033C441 /* ScorekeeperView.swift */,
+				24FA6F522C57FD0200C5B54E /* LineupView.swift */,
+				24FA6F502C556F2200C5B54E /* PitcherInputView.swift */,
+				244830F02C4211CE0033C441 /* ResultInputView.swift */,
+				244830F22C4212910033C441 /* ScorekeepingViewModel.swift */,
+				24FA6F4C2C4F259D00C5B54E /* Refactored Views */,
+			);
+			path = Scorekeeping;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -97,7 +202,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1530;
-				LastUpgradeCheck = 1530;
+				LastUpgradeCheck = 1540;
 				TargetAttributes = {
 					244830C72C3AFE1F0033C441 = {
 						CreatedOnToolsVersion = 15.3;
@@ -139,8 +244,27 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				244830CE2C3AFE1F0033C441 /* ContentView.swift in Sources */,
+				244830EF2C3F35C60033C441 /* HomeView.swift in Sources */,
+				244830DF2C3B07270033C441 /* WhenWatchingModel.swift in Sources */,
+				24FA6F582C5A9F9900C5B54E /* GamesView.swift in Sources */,
+				24FA6F5A2C5AB65200C5B54E /* GameCardView.swift in Sources */,
+				24FA6F622C615FF400C5B54E /* ScoreboardView.swift in Sources */,
+				24FABD372C44343C003B529D /* GameFormView.swift in Sources */,
+				244830E72C3DD6540033C441 /* ScorekeeperView.swift in Sources */,
+				24FA6F512C556F2200C5B54E /* PitcherInputView.swift in Sources */,
+				244830EB2C3F25AE0033C441 /* OutsView.swift in Sources */,
+				24FA6F4F2C4F2A6900C5B54E /* PlayersListView.swift in Sources */,
+				24FA6F602C5AB7E600C5B54E /* PlayerCardView.swift in Sources */,
+				24FA6F532C57FD0200C5B54E /* LineupView.swift in Sources */,
+				244830F12C4211CE0033C441 /* ResultInputView.swift in Sources */,
+				244830E52C3B327D0033C441 /* PlayerDetailView.swift in Sources */,
+				24FA6F5C2C5AB65E00C5B54E /* GamesListView.swift in Sources */,
+				244830ED2C3F30270033C441 /* UsefulThings.swift in Sources */,
+				244830F32C4212910033C441 /* ScorekeepingViewModel.swift in Sources */,
+				24579EEF2C446D880012EE54 /* MLBConstants.swift in Sources */,
 				244830CC2C3AFE1F0033C441 /* WhenWatchingApp.swift in Sources */,
+				244830E32C3B2EFB0033C441 /* PlayersView.swift in Sources */,
+				24FA6F5E2C5AB7D600C5B54E /* GameDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

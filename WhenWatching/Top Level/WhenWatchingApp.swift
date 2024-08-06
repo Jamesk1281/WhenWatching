@@ -6,12 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
-struct WhenWatchingApp: App {
+struct WhileWatchingApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
-        }
+            HomeView()
+        }.modelContainer(for: [MLBPlayer.self, MLBGame.self])
     }
 }
