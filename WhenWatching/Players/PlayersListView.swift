@@ -1,10 +1,3 @@
-//
-//  PlayersListView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/22/24.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -15,8 +8,10 @@ struct PlayersListView: View {
     var body: some View {
         List {
             ForEach(players) { player in
-                NavigationLink(destination: PlayerDetailView(player: player)) {
-                    PlayerCardView(player: player)
+                if player.name != "" && player.team != "" {
+                    NavigationLink(destination: PlayerDetailView(player: player).onAppear { print(player.team) }) {
+                        PlayerCardView(player: player)
+                    }
                 }
             }
             .onDelete(perform: deletePlayer)

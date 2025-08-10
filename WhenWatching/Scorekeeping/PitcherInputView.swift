@@ -1,22 +1,15 @@
-//
-//  PitcherPromptView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/27/24.
-//
-
 import SwiftUI
 
 struct PitcherInputView: View {
-    @ObservedObject var viewModel: ScorekeepingViewModel
+    @ObservedObject var game: MLBGame
     
     var body: some View {
-        if viewModel.inputtingPitcher {
+        if game.inputtingPitcher {
             ZStack {
                 pitcherInputOverlayShadow
                 overlayBackground
                 VStack(alignment: .center, spacing: 15) {
-                    makePitcherInputField(top: viewModel.top)
+                    makePitcherInputField(top: game.top)
                     submitButton
                 }
             }
@@ -26,37 +19,35 @@ struct PitcherInputView: View {
         overlayShadow
             .onTapGesture {
                 withAnimation {
-                    viewModel.inputtingPitcher = false
+                    game.inputtingPitcher = false
                 }
             }
     }
     var submitButton: some View {
         Button("Submit") {
-            if viewModel.top {
-                let newPitcher = MLBPlayer(name: viewModel.currentPitcher.name, team: viewModel.homeTeam, position: "SP", inningsPitched: [])
-                viewModel.homePitcher = newPitcher
+            if game.top {
+                let newPitcher = MLBPlayer(name: game.currentPitcher.name, team: game.homeTeam.name, position: "SP", inningsPitched: [])
+                game.homePitcher = newPitcher
             } else {
-                let newPitcher = MLBPlayer(name: viewModel.currentPitcher.name, team: viewModel.awayTeam, position: "SP", inningsPitched: [])
-                viewModel.awayPitcher = newPitcher
+                let newPitcher = MLBPlayer(name: game.currentPitcher.name, team: game.awayTeam.name, position: "SP", inningsPitched: [])
+                game.awayPitcher = newPitcher
             }
+            
             withAnimation {
-                viewModel.inputtingPitcher = false
+                game.inputtingPitcher = false
             }
+            game.saveGameData()
         }
-        .disabled(viewModel.currentPitcher.name == "")
+        .disabled(game.currentPitcher.name == "")
     }
     
     func makePitcherInputField(top: Bool) -> some View {
         if top {
-            return TextField("Current \(viewModel.homeTeam) Pitcher", text: $viewModel.homePitcher.name)
+            return TextField("Current \(game.homeTeam) Pitcher", text: $game.homePitcher.name)
                 .autocorrectionDisabled()
         } else {
-            return TextField("Current \(viewModel.awayTeam) Pitcher", text: $viewModel.awayPitcher.name)
+            return TextField("Current \(game.awayTeam) Pitcher", text: $game.awayPitcher.name)
                 .autocorrectionDisabled()
         }
     }
-}
-
-#Preview {
-    PitcherInputView(viewModel: ScorekeepingViewModel())
 }

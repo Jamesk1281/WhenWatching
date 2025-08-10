@@ -1,10 +1,3 @@
-//
-//  OutsView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/10/24.
-//
-
 import SwiftUI
 
 struct OutsView: View {

@@ -1,10 +1,3 @@
-//
-//  MLBConstants.swift
-//  WhenWatching
-//
-//  Created by James . on 7/14/24.
-//
-
 import Foundation
 
 let MLBDefensivePositions = [

@@ -1,10 +1,3 @@
-//
-//  PlayersView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/7/24.
-//
-
 import SwiftUI
 import SwiftData
 

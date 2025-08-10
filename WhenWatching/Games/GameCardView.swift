@@ -1,10 +1,3 @@
-//
-//  GameCardView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/31/24.
-//
-
 import SwiftUI
 
 struct GameCardView: View {
@@ -17,21 +10,20 @@ struct GameCardView: View {
                 .aspectRatio(contentMode: .fit)
             Text("\(game.winningTeam.runs)")
                 .fontWeight(.bold)
-                .font(.title)
+                .font(.title2)
             VStack {
-                Text(ordinalSuffix(of: game.innings))
-                Text("Inning")
-            }.foregroundStyle(.yellow).font(.footnote)
+                Label(ordinalSuffix(of: game.inning), systemImage: game.top ? "arrowtriangle.up.fill" : "arrowtriangle.down.fill")
+                    .font(.footnote)
+                Text(makeSimpleDateRepresentation(of: game.dateInitialized))
+                    .font(.caption2)
+                    .padding(.vertical, 5)
+            }.foregroundStyle(.yellow).layoutPriority(1)
             Text("\(game.losingTeam.runs)")
                 .fontWeight(.bold)
-                .font(.largeTitle)
+                .font(.title2)
             Image(game.losingTeam.name)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
         }
     }
-}
-
-#Preview {
-    GameCardView(game: MLBGame())
 }

@@ -1,22 +1,18 @@
-//
-//  GamesListView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/31/24.
-//
-
 import SwiftUI
 import SwiftData
 
 struct GamesListView: View {
     @Query var games: [MLBGame]
+    @Query var players: [MLBPlayer]
     @Environment(\.modelContext) var modelContext
     
     var body: some View {
         List {
             ForEach(games) { game in
-                NavigationLink(destination: GameDetailView(game: game)) {
-                    GameCardView(game: game)
+                if game.homeTeam.name != "" && game.awayTeam.name != "" {
+                    NavigationLink(destination: GameDetailView(game: game, players: players)) {
+                        GameCardView(game: game)
+                    }
                 }
             }
             .onDelete(perform: deleteGame)

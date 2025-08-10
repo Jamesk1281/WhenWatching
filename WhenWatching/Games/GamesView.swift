@@ -1,10 +1,3 @@
-//
-//  GamesView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/31/24.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -16,12 +9,13 @@ struct GamesView: View {
     
     var body: some View {
         NavigationStack {
-            GamesListView( searchString: searchText)
-                .navigationTitle("Players")
+            GamesListView(searchString: searchText)
+                .navigationTitle("Games")
                 .searchable(text: $searchText)
         }
     }
 }
+
 #Preview {
     GamesView()
 }

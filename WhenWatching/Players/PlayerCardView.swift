@@ -1,10 +1,3 @@
-//
-//  PlayerCardView.swift
-//  WhenWatching
-//
-//  Created by James . on 7/31/24.
-//
-
 import SwiftUI
 
 struct PlayerCardView: View {
@@ -12,12 +5,26 @@ struct PlayerCardView: View {
     
     var body: some View {
         HStack {
+            Image(player.team)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(height: 60)
             VStack(alignment: .leading) {
                 Text(player.name)
+                    .font(.headline)
+                    .fontWeight(.bold)
                 Text(player.team)
+                    .font(.subheadline)
+                    .padding(.top, 2)
+                    .foregroundStyle(.secondary)
             }
             Spacer()
-            Text(player.position)
+            Text(makePositionsString(player: player))
+                .font(.caption)
+                .padding(.horizontal)
+                .padding(.vertical, 4)
+                .background(Color.blue.opacity(0.1))
+                .cornerRadius(5)
         }
     }
 }

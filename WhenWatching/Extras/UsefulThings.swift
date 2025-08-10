@@ -1,10 +1,3 @@
-//
-//  OrdinalSuffix.swift
-//  WhenWatching
-//
-//  Created by James . on 7/10/24.
-//
-
 import Foundation
 import SwiftUI
 
@@ -80,7 +73,7 @@ func makeBatterLine(atBats: [AtBat]) -> String {
         } else if atBat.sacrificeFly {
             lineAtBats -= 1
         }
-        lineRBIs += atBat.RBIs
+        lineRBIs += Int(atBat.RBIs)
     }
     
     var batterLine = "\(lineHits)/\(lineAtBats)"
@@ -92,4 +85,41 @@ func makeBatterLine(atBats: [AtBat]) -> String {
     }
     
     return batterLine
+}
+
+func makePositionsString(player: MLBPlayer) -> String {
+    var positionsString = ""
+    player.positions.forEach {
+        if positionsString.isEmpty {
+            positionsString += "\($0)"
+        } else {
+            positionsString += ", \($0)"
+        }
+    }
+    return positionsString
+}
+
+func splitString(_ s: String) -> [String] {
+    var firstWord: String {
+        if let spaceIndex = s.firstIndex(of: " ") {
+            return String(s[..<spaceIndex])
+        }
+        return s
+    }
+    var otherWords: String {
+        if let spaceIndex = s.firstIndex(of: " ") {
+            return String(s[s.index(after: spaceIndex)...])
+        }
+        return s
+    }
+    if firstWord != otherWords {
+        return [firstWord, otherWords]
+    } else {
+        return [s]
+    }
+}
+
+func makeSimpleDateRepresentation(of date: Date) -> String {
+    let dateComponents = Calendar.current.dateComponents([.day, .month, .year], from: date)
+    return "\(dateComponents.month ?? 0)-\(dateComponents.day ?? 0)-\((dateComponents.year ?? 2000) - 2000)"
 }

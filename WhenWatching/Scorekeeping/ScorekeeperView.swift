@@ -11,27 +11,11 @@ struct ScorekeeperView: View {
     @Environment(\.modelContext) var modelContext
     @Environment(\.scenePhase) private var scenePhase
     
-    var homeTeam = ""
-    var awayTeam = ""
-    var homeScore = 0
-    var awayScore = 0
-    var outs = 0
+    @ObservedObject var game: MLBGame
     
-    @ObservedObject var viewModel: ScorekeepingViewModel
-    
-    init(viewModel: ScorekeepingViewModel) {
-        self.viewModel = viewModel
-        
-        self.homeTeam = viewModel.homeTeam
-        self.awayTeam = viewModel.awayTeam
-        self.homeScore = viewModel.homeScore
-        self.awayScore = viewModel.awayScore
-        self.outs = viewModel.outs
-    }
-
     var body: some View {
         VStack {
-            scoreboard 
+            ScoreboardView(game: game)
             lineupButtons
             Spacer()
             inputPitcherSection
@@ -39,83 +23,69 @@ struct ScorekeeperView: View {
             inputBatterSection
             inputResultButton
         }
-        .overlay(PitcherInputView(viewModel: viewModel))
-        .overlay(ResultInputView(viewModel: viewModel))
-        .toolbar {
-            Button("End Game") {
-                viewModel.finalizeGame(game: viewModel.game)
-                modelContext.insert(viewModel.game)
-            }
-        }
-//        .onChange(of: scenePhase) { phase in
-//            if phase == .background {
-//                // Save here
-//            }
-//        }
-    }
-    
-    var scoreboard: some View {
-        ScoreboardView(homeTeam: viewModel.homeTeam, awayTeam: viewModel.awayTeam, homeScore: viewModel.homeScore, awayScore: viewModel.homeScore, outs: viewModel.outs, inning: viewModel.inning, top: viewModel.top)
+        .overlay(PitcherInputView(game: game))
+        .overlay(ResultInputView(game: game))
+        .toolbar { homeButton }
     }
     
     @ViewBuilder
     var inputPitcherSection: some View {
-        if viewModel.currentPitcher.name.isEmpty {
+        if game.currentPitcher.name.isEmpty {
             inputPitcherButton.padding()
         } else {
-            drawPitcherCard(for: viewModel.currentPitcher)
+            drawPitcherCard(for: game.currentPitcher)
         }
     }
     @ViewBuilder
     var inputBatterSection: some View {
-        if viewModel.top {
-            if viewModel.awayBattingOrder.count != 9 {
+        if game.top {
+            if game.awayBattingOrder.count != 9 {
                 currentBatterInput
             } else {
-                drawBatterCard(for: viewModel.currentBatter)
+                drawBatterCard(for: game.currentBatter)
             }
         } else {
-            if viewModel.homeBattingOrder.count != 9 {
+            if game.homeBattingOrder.count != 9 {
                 currentBatterInput
             } else {
-                drawBatterCard(for: viewModel.currentBatter)
+                drawBatterCard(for: game.currentBatter)
             }
         }
     }
     var inputPitcherButton: some View {
         Button("Input Pitcher") {
             withAnimation {
-                viewModel.inputtingPitcher = true
+                game.inputtingPitcher = true
             }
         }
     }
     
     var lineupButtons: some View {
         HStack {
-            NavigationLink(destination: LineupView(battingOrder: viewModel.homeBattingOrder, pitcher: viewModel.homePitcher, team: viewModel.homeTeam)) {
+            NavigationLink(destination: LineupView(battingOrder: game.computedHomeBattingOrder, pitcher: game.homePitcher, team: game.homeTeam.name)) {
                 Text("Lineup")
             }
             Spacer()
-            NavigationLink(destination: LineupView(battingOrder: viewModel.awayBattingOrder, pitcher: viewModel.awayPitcher, team: viewModel.awayTeam)) {
+            NavigationLink(destination: LineupView(battingOrder: game.computedAwayBattingOrder, pitcher: game.awayPitcher, team: game.awayTeam.name)) {
                 Text("Lineup")
             }
         }
     }
     
     var inputResultButton: some View {
-        Button("Input Result") { withAnimation { viewModel.inputtingResult = true } }
-            .disabled(viewModel.currentBatter.name == "" || viewModel.currentBatter.position == "" || viewModel.currentBatter.position == "Defensive Position")
+        Button("Input Result") { withAnimation { game.inputtingResult = true } }
+            .disabled(game.currentBatter.name == "" || game.currentBatter.defensivePositionThisGame == "" || game.currentBatter.defensivePositionThisGame == "Defensive Position")
     }
     
     var currentBatterInput: some View {
-        let defensivePositions = viewModel.top ? viewModel.awayDefensivePositionsRemaining : viewModel.homeDefensivePositionsRemaining
+        let defensivePositions = game.top ? game.awayDefensivePositionsRemaining : game.homeDefensivePositionsRemaining
         return HStack {
-            TextField("Current Batter", text: $viewModel.currentBatter.name)
+            TextField("Current Batter", text: $game.currentBatter.name)
                 .autocorrectionDisabled()
-            if viewModel.inputtingPinchHitter.0 {
-                Text(viewModel.currentBatter.position)
+            if game.inputtingPinchHitter {
+                Text(game.currentBatter.defensivePositionThisGame)
             } else {
-                Picker("Position", selection: $viewModel.currentBatter.position) {
+                Picker("Position", selection: $game.currentBatter.defensivePositionThisGame) {
                     ForEach(defensivePositions, id: \.self) { position in
                         Text(position)
                     }
@@ -123,11 +93,18 @@ struct ScorekeeperView: View {
             }
         }.padding()
     }
+    
+    var homeButton: some View {
+        NavigationLink(destination: HomeView()) {
+            Image(systemName: "house")
+        }
+    }
+    
     func drawPitcherCard(for player: MLBPlayer) -> some View {
         HStack {
             VStack(alignment: .leading) {
                 NavigationLink(destination: PlayerDetailView(player: player)) {
-                    Text("\(player.name) • \(player.position)")
+                    Text("\(player.name) • \(player.defensivePositionThisGame)")
                 }
                     .fontWeight(.bold)
                 Text(player.team).foregroundColor(.gray)
@@ -148,7 +125,7 @@ struct ScorekeeperView: View {
         HStack {
             VStack(alignment: .leading) {
                 NavigationLink(destination: PlayerDetailView(player: player)) {
-                    Text("\(player.name) • \(player.position)")
+                    Text("\(player.name) • \(player.defensivePositionThisGame)")
                         .fontWeight(.bold)
                 }
                 Text(player.team).foregroundColor(.gray)
@@ -164,31 +141,26 @@ struct ScorekeeperView: View {
             VStack(spacing: 10) {
                 Text(player.isPitcher ? "Pitching" : "At Bat")
                 Button("Pinch Hitter") {
-                    if viewModel.top {
-                        let oldBatter = viewModel.currentBatter
-                        let oldBatterIndex = viewModel.awayBattingOrder.firstIndex(of: player)
-                        viewModel.awayBattingOrder.remove(at: oldBatterIndex!)
-                        viewModel.currentBatter.position = oldBatter.position
-                        viewModel.currentBatter.name = ""
-                        viewModel.inputtingPinchHitter = (true, oldBatterIndex!)
+                    func replaceBatter(in battingOrder: [MLBPlayer], for player: MLBPlayer) -> [MLBPlayer] {
+                            var updatedBattingOrder = battingOrder
+                            let oldBatter = game.currentBatter
+                            if let oldBatterIndex = updatedBattingOrder.firstIndex(of: player) {
+                                updatedBattingOrder.remove(at: oldBatterIndex)
+                                game.currentBatter.positionInBattingOrderThisGame = oldBatter.positionInBattingOrderThisGame
+                                game.currentBatter.defensivePositionThisGame = oldBatter.defensivePositionThisGame
+                                game.currentBatter.name = ""
+                                game.inputtingPinchHitter = true
+                                game.pinchHitterSpotToBeReplaced = oldBatter.positionInBattingOrderThisGame
+                            }
+                            return updatedBattingOrder
+                        }
+                    if game.top {
+                        game.awayBattingOrder = replaceBatter(in: game.awayBattingOrder, for: player)
+                    } else {
+                        game.homeBattingOrder = replaceBatter(in: game.homeBattingOrder, for: player)
                     }
                 }
             }
         }.padding()
     }
 }
-
-#Preview {
-    ScorekeeperView(viewModel: ScorekeepingViewModel())
-}
-
-/*
- prompt teams
- prompt inning, outs, score if after first pitch
- prompt situation if after first pitch
- 
- prompt pitcher with search bar, show bases layout
- prompt current batter with search bar
- prompt result
- prompt current batter again with search bar
- */
